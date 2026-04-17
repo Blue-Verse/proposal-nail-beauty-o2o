@@ -1,0 +1,1006 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="뷰티 O2O 중개 플랫폼 구축 — 프로젝트 제안서" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['SUIT Variable', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace']
+          },
+          colors: {
+            brand: {
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              200: '#bae6fd',
+              600: '#0284c7',
+              700: '#0369a1'
+            }
+          },
+          boxShadow: {
+            soft: '0 10px 30px -18px rgba(15, 23, 42, 0.35)'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root { color-scheme: light; font-size: 16px; /* 12pt minimum base */ }
+    body {
+      font-family: 'SUIT Variable', sans-serif;
+      font-size: 1rem; /* 16px = 12pt */
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(14, 165, 233, 0.08), transparent 42%),
+        radial-gradient(circle at 88% 82%, rgba(2, 132, 199, 0.06), transparent 48%);
+    }
+
+    /* ─── doc-content typography (from harmony-link-be) ─── */
+    .doc-content h1, .doc-content h2, .doc-content h3, .doc-content h4 {
+      color: rgb(15 23 42); font-weight: 700; letter-spacing: -0.01em;
+      line-height: 1.3; margin-top: 1.6em; margin-bottom: 0.7em;
+    }
+    .doc-content h1 { font-size: 2rem; margin-top: 0.2em; }
+    .doc-content h2 { font-size: 1.4rem; }
+    .doc-content h3 { font-size: 1.15rem; }
+    .doc-content p, .doc-content li {
+      color: rgb(51 65 85); line-height: 1.8; font-size: 1rem;
+    }
+    .doc-content p, .doc-content ul, .doc-content ol,
+    .doc-content table, .doc-content pre, .doc-content blockquote {
+      margin-bottom: 1rem;
+    }
+    .doc-content ul, .doc-content ol { padding-left: 1.2rem; }
+    .doc-content ul { list-style: disc; }
+    .doc-content ol { list-style: decimal; }
+    .doc-content table {
+      width: 100%; border-collapse: collapse;
+      border: 1px solid rgb(226 232 240); border-radius: 0.75rem;
+      overflow: hidden; font-size: 1rem;
+    }
+    .doc-content th, .doc-content td {
+      border: 1px solid rgb(226 232 240); padding: 0.7rem 0.8rem;
+      text-align: left; vertical-align: top;
+    }
+    .doc-content th {
+      background: rgb(248 250 252); color: rgb(30 41 59); font-weight: 600;
+    }
+    .doc-content pre, .doc-content code {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+    .doc-content pre {
+      background: rgb(15 23 42); color: rgb(226 232 240);
+      padding: 1rem; border-radius: 0.75rem; overflow-x: auto;
+      font-size: 1rem; line-height: 1.65;
+    }
+    .doc-content p code, .doc-content li code,
+    .doc-content td code, .doc-content th code {
+      background: rgb(241 245 249); color: rgb(15 23 42);
+      border: 1px solid rgb(226 232 240); border-radius: 0.4rem;
+      padding: 0.08rem 0.4rem; font-size: 1em;
+    }
+    .doc-content blockquote {
+      border-left: 3px solid rgb(14 165 233); padding-left: 0.85rem;
+      color: rgb(71 85 105); background: rgb(240 249 255);
+      border-radius: 0.5rem; padding-top: 0.55rem; padding-bottom: 0.55rem;
+    }
+
+    /* ─── 12pt (16px) minimum font size ─── */
+    .text-xs { font-size: 1rem !important; }
+
+    /* ─── Timeline ─── */
+    .timeline { position: relative; padding-left: 2rem; }
+    .timeline::before {
+      content: ''; position: absolute; left: 0.6rem; top: 0.25rem; bottom: 0.25rem;
+      width: 2px; background: rgb(186 230 253);
+    }
+    .timeline-item { position: relative; margin-bottom: 1.75rem; }
+    .timeline-item::before {
+      content: ''; position: absolute; left: -1.65rem; top: 0.35rem;
+      width: 0.75rem; height: 0.75rem; border-radius: 50%;
+      background: rgb(2 132 199); border: 3px solid rgb(224 242 254);
+    }
+
+    /* ─── Page sections ─── */
+    .page-section { display: none; }
+    .page-section.active { display: block; }
+
+    /* ─── Mobile sidebar toggle ─── */
+    #sidebar-backdrop { display: none; }
+    #sidebar-backdrop.open { display: block; }
+    @media (max-width: 1023px) {
+      #sidebar { transform: translateX(-100%); transition: transform 0.2s ease; position: fixed; top: 0; left: 0; z-index: 40; height: 100vh; width: 80vw; max-width: 320px; }
+      #sidebar.open { transform: translateX(0); }
+    }
+  </style>
+  <title>뷰티 O2O 중개 플랫폼 구축 — 프로젝트 제안서</title>
+</head>
+<body class="text-slate-800 font-sans antialiased">
+  <div class="mx-auto max-w-7xl px-4 py-6 md:px-8 md:py-10">
+
+    <!-- ─── Header ─── -->
+    <header class="mb-6 rounded-2xl border border-slate-200/70 bg-white/85 px-5 py-3 shadow-soft backdrop-blur">
+      <!-- Row 1: menu + logo (mobile & desktop) / title right-aligned on desktop -->
+      <div class="flex flex-wrap items-center gap-3">
+        <button id="sidebar-toggle" class="lg:hidden inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white px-3 py-1 text-sm font-medium text-slate-700 hover:border-sky-300 hover:text-sky-700">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          메뉴
+        </button>
+        <a href="#home" class="inline-flex items-center shrink-0 text-sm font-bold tracking-tight text-slate-800">
+          프로젝트 제안서
+        </a>
+        <!-- Desktop: push to right. Mobile: hidden here, shown as row 2 below -->
+        <div class="hidden sm:block ml-auto text-right">
+          <p class="text-sm font-semibold tracking-[0.04em] text-sky-700/90">뷰티 O2O 중개 플랫폼 구축</p>
+          <p class="text-xs text-slate-400">프로젝트 제안서</p>
+        </div>
+      </div>
+    </header>
+
+    <div class="grid gap-6 lg:grid-cols-[280px_minmax(0,1fr)]">
+
+      <!-- ─── Sidebar ─── -->
+      <div id="sidebar-backdrop" class="fixed inset-0 bg-black/30 z-30 lg:hidden" onclick="closeSidebar()"></div>
+      <aside id="sidebar" class="rounded-2xl border border-slate-200/70 bg-white/90 p-4 shadow-soft backdrop-blur lg:sticky lg:top-6 lg:h-[calc(100vh-4rem)] lg:overflow-auto">
+        <!-- sidebar nav starts directly -->
+        <nav id="nav" class="space-y-1">
+          <a href="#home" data-page="home" class="nav-link block rounded-xl border px-3 py-2 text-sm border-sky-200 bg-sky-50 font-medium text-sky-700">홈</a>
+          <div class="my-3 border-t border-slate-200"></div>
+          <p class="mb-2 mt-1 px-1 text-sm font-semibold tracking-[0.14em] text-slate-400">제안서</p>
+          <a href="#overview" data-page="overview" class="nav-link block rounded-xl border border-transparent px-3 py-2 text-sm text-slate-600 hover:border-slate-200 hover:bg-slate-50 hover:text-slate-900">프로젝트 소개</a>
+          <a href="#estimate" data-page="estimate" class="nav-link block rounded-xl border border-transparent px-3 py-2 text-sm text-slate-600 hover:border-slate-200 hover:bg-slate-50 hover:text-slate-900">견적서</a>
+          <a href="#manday" data-page="manday" class="nav-link block rounded-xl border border-transparent px-3 py-2 text-sm text-slate-600 hover:border-slate-200 hover:bg-slate-50 hover:text-slate-900">공수계산서</a>
+          <a href="#prd" data-page="prd" class="nav-link block rounded-xl border border-transparent px-3 py-2 text-sm text-slate-600 hover:border-slate-200 hover:bg-slate-50 hover:text-slate-900">PRD</a>
+          <div class="my-3 border-t border-slate-200"></div>
+          <p class="mb-2 mt-1 px-1 text-sm font-semibold tracking-[0.14em] text-slate-400">일정 & 경험</p>
+          <a href="#timeline" data-page="timeline" class="nav-link block rounded-xl border border-transparent px-3 py-2 text-sm text-slate-600 hover:border-slate-200 hover:bg-slate-50 hover:text-slate-900">일정 제안</a>
+          <a href="#portfolio" data-page="portfolio" class="nav-link block rounded-xl border border-transparent px-3 py-2 text-sm text-slate-600 hover:border-slate-200 hover:bg-slate-50 hover:text-slate-900">유사 프로젝트 경험</a>
+        </nav>
+      </aside>
+
+      <!-- ─── Main Content ─── -->
+      <main class="min-w-0">
+
+        <!-- ═══════════════════════════════════════════════ -->
+        <!-- PAGE: Home (Landing — shows everything)        -->
+        <!-- ═══════════════════════════════════════════════ -->
+        <div id="page-home" class="page-section active space-y-6">
+          <!-- Hero -->
+          <div class="rounded-2xl border border-slate-200/70 bg-white/95 p-6 shadow-soft backdrop-blur md:p-8">
+            <p class="mb-2 text-xs font-semibold tracking-[0.2em] text-sky-700/80">프로젝트 제안서</p>
+            <h1 class="text-2xl font-bold tracking-tight text-slate-900 md:text-3xl">뷰티 O2O 중개 플랫폼 구축</h1>
+            <p class="mt-3 max-w-3xl text-sm leading-7 text-slate-600 md:text-base">네일샵-고객을 연결하는 예약·결제·스케줄 O2O 플랫폼 MVP를 90일 내 iOS/Android 고객 앱, 네일샵 관리 웹, 운영 관리자 웹으로 동시 구축합니다. 예약 동시성 제어, 간편결제(PG), 아티스트별 캘린더를 핵심으로 시장 검증과 확장 기반을 확보합니다.</p>
+            <div class="mt-4 flex flex-wrap items-center gap-2">
+              <span class="inline-flex rounded-full border border-sky-200 bg-sky-100 px-2.5 py-1 text-sm font-semibold tracking-[0.12em] text-sky-700">27,000,000원 (VAT 별도)</span>
+              <span class="inline-flex rounded-full border border-sky-200 bg-sky-100 px-2.5 py-1 text-sm font-semibold tracking-[0.12em] text-sky-700">90일</span>
+              <span class="inline-flex rounded-full border border-amber-200 bg-amber-100 px-2.5 py-1 text-sm font-semibold tracking-[0.12em] text-amber-700">O2O 중개·매칭 플랫폼</span>
+              <a href="https://www.wishket.com/project/154462/" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white px-2.5 py-1 text-sm font-medium text-slate-500 transition hover:border-sky-300 hover:text-sky-700">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                원본 공고
+              </a>
+            </div>
+          </div>
+
+          <!-- Summary cards grid -->
+          <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            <a href="#overview" class="group rounded-2xl border border-slate-200/70 bg-white/90 p-5 shadow-soft transition hover:-translate-y-0.5 hover:border-sky-200 hover:bg-white">
+              <div class="mb-3 inline-flex rounded-full border px-2.5 py-1 text-sm font-semibold tracking-[0.12em] bg-sky-100 text-sky-700 border-sky-200">소개</div>
+              <h2 class="text-lg font-semibold tracking-tight text-slate-900 group-hover:text-sky-700">프로젝트 소개</h2>
+              <p class="mt-2 text-sm leading-7 text-slate-600">프로젝트 분석, 핵심 요구사항 정리, 제안 포인트</p>
+            </a>
+            <a href="#estimate" class="group rounded-2xl border border-slate-200/70 bg-white/90 p-5 shadow-soft transition hover:-translate-y-0.5 hover:border-sky-200 hover:bg-white">
+              <div class="mb-3 inline-flex rounded-full border px-2.5 py-1 text-sm font-semibold tracking-[0.12em] bg-sky-100 text-sky-700 border-sky-200">비용</div>
+              <h2 class="text-lg font-semibold tracking-tight text-slate-900 group-hover:text-sky-700">견적서</h2>
+              <p class="mt-2 text-sm leading-7 text-slate-600">항목별 비용 산출 근거 및 상세 견적</p>
+            </a>
+            <a href="#manday" class="group rounded-2xl border border-slate-200/70 bg-white/90 p-5 shadow-soft transition hover:-translate-y-0.5 hover:border-sky-200 hover:bg-white">
+              <div class="mb-3 inline-flex rounded-full border px-2.5 py-1 text-sm font-semibold tracking-[0.12em] bg-sky-100 text-sky-700 border-sky-200">공수</div>
+              <h2 class="text-lg font-semibold tracking-tight text-slate-900 group-hover:text-sky-700">공수계산서</h2>
+              <p class="mt-2 text-sm leading-7 text-slate-600">기능별 개발 공수(man-day) 산출 내역</p>
+            </a>
+            <a href="#prd" class="group rounded-2xl border border-slate-200/70 bg-white/90 p-5 shadow-soft transition hover:-translate-y-0.5 hover:border-sky-200 hover:bg-white">
+              <div class="mb-3 inline-flex rounded-full border px-2.5 py-1 text-sm font-semibold tracking-[0.12em] bg-amber-100 text-amber-700 border-amber-200">기획</div>
+              <h2 class="text-lg font-semibold tracking-tight text-slate-900 group-hover:text-sky-700">PRD</h2>
+              <p class="mt-2 text-sm leading-7 text-slate-600">기능 요구사항 정의서, 사용자 스토리, 기술 제약</p>
+            </a>
+            <a href="#timeline" class="group rounded-2xl border border-slate-200/70 bg-white/90 p-5 shadow-soft transition hover:-translate-y-0.5 hover:border-sky-200 hover:bg-white">
+              <div class="mb-3 inline-flex rounded-full border px-2.5 py-1 text-sm font-semibold tracking-[0.12em] bg-amber-100 text-amber-700 border-amber-200">일정</div>
+              <h2 class="text-lg font-semibold tracking-tight text-slate-900 group-hover:text-sky-700">일정 제안</h2>
+              <p class="mt-2 text-sm leading-7 text-slate-600">단계별 마일스톤 및 산출물 일정표</p>
+            </a>
+            <a href="#portfolio" class="group rounded-2xl border border-slate-200/70 bg-white/90 p-5 shadow-soft transition hover:-translate-y-0.5 hover:border-sky-200 hover:bg-white">
+              <div class="mb-3 inline-flex rounded-full border px-2.5 py-1 text-sm font-semibold tracking-[0.12em] bg-amber-100 text-amber-700 border-amber-200">경험</div>
+              <h2 class="text-lg font-semibold tracking-tight text-slate-900 group-hover:text-sky-700">유사 프로젝트 경험</h2>
+              <p class="mt-2 text-sm leading-7 text-slate-600">유사 프로젝트 수행 경험 및 기술 스택</p>
+            </a>
+          </div>
+
+          <!-- Quick stats -->
+          <div class="grid grid-cols-2 gap-4 md:grid-cols-4">
+            
+            <div class="rounded-2xl border border-slate-200/70 bg-white/90 p-4 text-center shadow-soft backdrop-blur">
+              <p class="text-2xl font-bold text-sky-700">3</p>
+              <p class="mt-1 text-sm text-slate-500">출시 플랫폼 (iOS · Android · Web)</p>
+            </div>
+            <div class="rounded-2xl border border-slate-200/70 bg-white/90 p-4 text-center shadow-soft backdrop-blur">
+              <p class="text-2xl font-bold text-sky-700">3개월</p>
+              <p class="mt-1 text-sm text-slate-500">MVP 단계별 납품</p>
+            </div>
+            <div class="rounded-2xl border border-slate-200/70 bg-white/90 p-4 text-center shadow-soft backdrop-blur">
+              <p class="text-2xl font-bold text-sky-700">13+</p>
+              <p class="mt-1 text-sm text-slate-500">예약/결제/SaaS 수행 경험</p>
+            </div>
+            <div class="rounded-2xl border border-slate-200/70 bg-white/90 p-4 text-center shadow-soft backdrop-blur">
+              <p class="text-2xl font-bold text-sky-700">100%</p>
+              <p class="mt-1 text-sm text-slate-500">Full-scope 수행 (기획·디자인·개발)</p>
+            </div>
+
+            <!--
+            <div class="rounded-2xl border border-slate-200/70 bg-white/90 p-4 text-center shadow-soft backdrop-blur">
+              <p class="text-2xl font-bold text-sky-700">10+</p>
+              <p class="mt-1 text-xs text-slate-500">완료 프로젝트</p>
+            </div>
+            -->
+          </div>
+
+          <!-- CTA -->
+          <div class="rounded-2xl border border-sky-200/70 bg-gradient-to-br from-sky-50 to-brand-50 p-6 text-center shadow-soft md:p-10">
+            <h2 class="text-xl font-bold tracking-tight text-slate-900 md:text-2xl">함께 만들어 가겠습니다</h2>
+            <p class="mx-auto mt-3 max-w-lg text-sm leading-7 text-slate-600">각 메뉴를 클릭하시면 상세 내용을 확인하실 수 있습니다.</p>
+          </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════════════ -->
+        <!-- PAGE: 프로젝트 소개 (Overview)                  -->
+        <!-- ═══════════════════════════════════════════════ -->
+        <div id="page-overview" class="page-section space-y-6">
+          <div class="rounded-2xl border border-slate-200/70 bg-white/95 p-5 shadow-soft backdrop-blur md:p-8">
+            <article class="doc-content">
+              <h1>프로젝트 소개</h1>
+              <blockquote>네일샵-고객을 연결하는 예약·결제·스케줄 O2O 플랫폼 MVP를 90일 내 iOS/Android 고객 앱, 네일샵 관리 웹, 운영 관리자 웹으로 동시 구축합니다. 예약 동시성 제어, 간편결제(PG), 아티스트별 캘린더를 핵심으로 시장 검증과 확장 기반을 확보합니다.</blockquote>
+
+              <h2>프로젝트 개요</h2>
+              <table>
+                <tr><th>항목</th><th>내용</th></tr>
+                <tr><td>프로젝트명</td><td><a href="https://www.wishket.com/project/154462/" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline decoration-sky-300 hover:decoration-sky-500">뷰티 O2O 중개 플랫폼 구축</a></td></tr>
+                <tr><td>카테고리</td><td>O2O 중개·매칭 플랫폼</td></tr>
+                <tr><td>제안 금액</td><td>27,000,000원 (VAT 별도)</td></tr>
+                <tr><td>제안 기간</td><td>90일</td></tr>
+                <tr><td>핵심 기술</td><td>Flutter · NestJS · Next.js · MySQL · Redis · PortOne</td></tr>
+              </table>
+
+              <h2>핵심 요구사항 분석</h2>
+              <ul>
+                
+                <li><strong>고객/사업자 역할 분리 회원 시스템</strong> — 소셜(Kakao/Apple/Google)·이메일 가입, JWT 기반 인증, 역할(Role) 별 권한 분기</li>
+                <li><strong>위치 기반 샵 탐색</strong> — 카테고리·가격·거리·평점 필터, 지도/리스트 뷰 전환</li>
+                <li><strong>샵 상세 및 실시간 예약</strong> — 서비스/아티스트/날짜/시간 선택 흐름, 가용 슬롯 계산, 동시성 제어(DB 잠금)</li>
+                <li><strong>간편결제(PG 연동)</strong> — PortOne(구 아임포트) 기반 카드 빌링키 등록, 선결제/예약금 정책 구현</li>
+                <li><strong>고객 마이페이지</strong> — 예약 내역 조회·변경·취소, 결제·환불 내역 확인</li>
+                <li><strong>네일샵 관리 웹 (PC 우선·반응형)</strong> — 샵 정보/아티스트/서비스 메뉴 등록·관리</li>
+                <li><strong>실시간 예약 캘린더 (핵심)</strong> — 일/주/월·아티스트별 뷰, 상태 전이(접수→확정→변경→취소), 오프라인 수기 예약</li>
+                <li><strong>정산 관리</strong> — 기간별 매출 집계, 예약/결제 수수료 차감, 내역 CSV/엑셀 Export</li>
+                <li><strong>운영 관리자 웹</strong> — 가입자·예약·거래액 KPI 대시보드, 회원·사업자 계정 관리, 전체 정산</li>
+                <li><strong>비기능 요구</strong> — API 응답 p95 500ms, 개인정보보호법 준수(개인정보 분리 저장·암호화), CRM/마케팅 확장 고려한 모듈 구조</li>
+
+                <!-- <li>요구사항 1</li> -->
+              </ul>
+
+              <h2>제안 포인트</h2>
+              
+              <ol>
+                <li><strong>MVP 스코프 집중</strong> — 예약·결제·스케줄 핵심 루프 최우선 구현, 커뮤니티/리뷰/쿠폰 등은 Phase 2로 분리하여 90일 마감 준수</li>
+                <li><strong>단계별 납품 구조</strong> — 3주(기획/디자인) → 7주(Alpha 고객 앱) → 11주(Beta 샵웹+결제+관리자) → 13주(스토어 출시) 체크포인트로 리스크 조기 감지</li>
+                <li><strong>예약 동시성 안정성</strong> — 타임슬롯 단위 DB 유니크 제약 + 분산 잠금(Redis), 예약 실패 시 보상 트랜잭션으로 중복예약 0건 보장</li>
+                <li><strong>결제/보안 실전 경험 이식</strong> — P2P Funding(PG·NICE KYC·가상계좌 연동), Pilates 프랜차이즈(수강권/결제) 수행 경험 기반 PortOne PCI-DSS 체계 구축</li>
+                <li><strong>레퍼런스(강남언니·공비서) UX 반영</strong> — 신뢰감을 주는 예약 확정 플로우, 직관적인 아티스트 캘린더, 리뷰/시술 사진 중심 상세 화면</li>
+                <li><strong>확장 고려 아키텍처</strong> — 도메인 모듈(예약/결제/정산/CRM) 분리, 이벤트 기반 정산·알림, CRM·마케팅 기능 추가 시 기존 코드 변경 최소화</li>
+              </ol>
+
+
+              <h2>사용 기술 및 툴</h2>
+              <h3>개발 기술</h3>
+              <div class="flex flex-wrap gap-2 not-prose mb-4">
+                <span class="rounded-full border border-sky-200 bg-sky-50 px-3 py-1 text-sm font-medium text-sky-700">Flutter (iOS/Android)</span>
+                <span class="rounded-full border border-sky-200 bg-sky-50 px-3 py-1 text-sm font-medium text-sky-700">Next.js 14</span>
+                <span class="rounded-full border border-sky-200 bg-sky-50 px-3 py-1 text-sm font-medium text-sky-700">NestJS 10</span>
+                <span class="rounded-full border border-sky-200 bg-sky-50 px-3 py-1 text-sm font-medium text-sky-700">TypeScript</span>
+                <span class="rounded-full border border-sky-200 bg-sky-50 px-3 py-1 text-sm font-medium text-sky-700">MySQL 8</span>
+                <span class="rounded-full border border-sky-200 bg-sky-50 px-3 py-1 text-sm font-medium text-sky-700">Redis (Lock/Cache)</span>
+                <span class="rounded-full border border-sky-200 bg-sky-50 px-3 py-1 text-sm font-medium text-sky-700">PortOne (결제 PG)</span>
+                <span class="rounded-full border border-sky-200 bg-sky-50 px-3 py-1 text-sm font-medium text-sky-700">Firebase FCM (Push)</span>
+                <span class="rounded-full border border-sky-200 bg-sky-50 px-3 py-1 text-sm font-medium text-sky-700">AWS (EC2/RDS/S3/CloudFront)</span>
+                <span class="rounded-full border border-sky-200 bg-sky-50 px-3 py-1 text-sm font-medium text-sky-700">Docker · GitHub Actions</span>
+                <!-- <span class="rounded-full border border-sky-200 bg-sky-50 px-3 py-1 text-xs font-medium text-sky-700">React</span> -->
+              </div>
+              <h3>협업 및 커뮤니케이션</h3>
+              <div class="flex flex-wrap gap-2 not-prose">
+                <span class="rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-sm font-medium text-amber-700">Slack / 카카오톡</span>
+                <span class="rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-sm font-medium text-amber-700">Zoom · Google Meet</span>
+                <span class="rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-sm font-medium text-amber-700">Notion · Google Docs</span>
+                <span class="rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-sm font-medium text-amber-700">GitHub Issues</span>
+                <!-- <span class="rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-medium text-amber-700">Slack</span> -->
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════════════ -->
+        <!-- PAGE: 견적서 (Estimate)                         -->
+        <!-- ═══════════════════════════════════════════════ -->
+        <div id="page-estimate" class="page-section space-y-6">
+          <div class="rounded-2xl border border-slate-200/70 bg-white/95 p-5 shadow-soft backdrop-blur md:p-8">
+            <article class="doc-content">
+              <h1>견적서</h1>
+              <blockquote>본 견적서는 프로젝트 요구사항 분석을 기반으로 산출되었습니다.</blockquote>
+
+              <h2>견적 요약</h2>
+              <table>
+                <tr><th>항목</th><th>내용</th></tr>
+                <tr><td>프로젝트명</td><td>뷰티 O2O 중개 플랫폼 구축</td></tr>
+                <tr><td>제안 금액</td><td><strong>27,000,000원 (VAT 별도)</strong></td></tr>
+                <tr><td>제안 기간</td><td>90일</td></tr>
+                <tr><td>견적 유효기간</td><td>제안일로부터 30일</td></tr>
+              </table>
+
+              <h2>상세 견적 내역</h2>
+              <table>
+                <thead>
+                  <tr><th>구분</th><th>항목</th><th>수량</th><th>단가</th><th>금액</th></tr>
+                </thead>
+                <tbody>
+                  
+                  <tr><td>기획/설계</td><td>요구사항 정의, 정책 수립, DB/ERD, API 명세</td><td>1식</td><td>-</td><td>3,700,000원</td></tr>
+                  <tr><td>UI/UX 디자인</td><td>고객 앱 · 네일샵 웹 · 관리자 웹 Figma</td><td>1식</td><td>-</td><td>4,000,000원</td></tr>
+                  <tr><td>프론트엔드 (모바일)</td><td>Flutter 고객 앱 (iOS/Android)</td><td>1식</td><td>-</td><td>5,800,000원</td></tr>
+                  <tr><td>프론트엔드 (웹)</td><td>Next.js 네일샵 관리 웹 + 관리자 웹</td><td>1식</td><td>-</td><td>4,500,000원</td></tr>
+                  <tr><td>백엔드</td><td>회원/샵/예약/스케줄/결제/정산 API</td><td>1식</td><td>-</td><td>6,500,000원</td></tr>
+                  <tr><td>PG/외부 연동</td><td>PortOne 카드 빌링, FCM Push, 소셜 로그인</td><td>1식</td><td>-</td><td>1,300,000원</td></tr>
+                  <tr><td>QA/배포/스토어 심사</td><td>통합 QA, AWS 배포, 앱스토어/플레이스토어 제출</td><td>1식</td><td>-</td><td>1,200,000원</td></tr>
+
+                  <!--
+                  <tr><td>기획</td><td>요구사항 분석 및 설계</td><td>1식</td><td>-</td><td>{{AMOUNT}}</td></tr>
+                  <tr><td>디자인</td><td>UI/UX 디자인</td><td>1식</td><td>-</td><td>{{AMOUNT}}</td></tr>
+                  <tr><td>프론트엔드</td><td>화면 개발</td><td>1식</td><td>-</td><td>{{AMOUNT}}</td></tr>
+                  <tr><td>백엔드</td><td>서버 API 개발</td><td>1식</td><td>-</td><td>{{AMOUNT}}</td></tr>
+                  <tr><td>QA</td><td>테스트 및 배포</td><td>1식</td><td>-</td><td>{{AMOUNT}}</td></tr>
+                  -->
+                </tbody>
+                <tfoot>
+                  <tr><th colspan="4">합계 (VAT 별도)</th><th>27,000,000원 (VAT 별도)</th></tr>
+                </tfoot>
+              </table>
+
+              <h2>산정 근거</h2>
+              
+              <ul>
+                <li>본 견적은 예약·결제·스케줄 핵심 기능을 중심으로 한 MVP 범위를 기준으로 산정하였습니다.</li>
+                <li>유사 규모 O2O 예약/결제 플랫폼(필라테스 프랜차이즈) 수행 경험 기반 효율적 개발을 반영하여 시장 평균 대비 최적화된 금액으로 제안합니다.</li>
+                <li>1개월 무상 하자 보수 기간을 포함합니다. 하자 보수 기간 이후 유지보수는 월별 계약으로 별도 산정합니다.</li>
+                <li>서버 호스팅 비용(AWS), 도메인, PG 수수료, 앱스토어 개발자 계정비, 유료 외부 API 비용은 클라이언트 부담입니다.</li>
+              </ul>
+
+
+              <h2>포함 사항</h2>
+              <ul>
+                <li>소스 코드 전체 이관</li>
+                <li>개발 문서 (API 명세서, DB 스키마, 배포 가이드)</li>
+                <li>1개월 무상 하자 보수</li>
+                <li>배포 환경 세팅 (1회)</li>
+              </ul>
+
+              <h2>불포함 사항</h2>
+              <ul>
+                <li>서버 호스팅 비용 (AWS, Vercel 등)</li>
+                <li>도메인 구매 비용</li>
+                <li>외부 유료 API 사용 비용</li>
+                <li>하자 보수 기간 이후 유지보수</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════════════ -->
+        <!-- PAGE: 공수계산서 (Man-day Calculation)           -->
+        <!-- ═══════════════════════════════════════════════ -->
+        <div id="page-manday" class="page-section space-y-6">
+          <div class="rounded-2xl border border-slate-200/70 bg-white/95 p-5 shadow-soft backdrop-blur md:p-8">
+            <article class="doc-content">
+              <h1>공수계산서</h1>
+              <blockquote>기능별 개발 공수(Man-Day)를 산출하여 일정과 비용의 근거를 제시합니다.</blockquote>
+
+              <h2>공수 요약</h2>
+              <table>
+                <tr><th>구분</th><th>공수 (M/D)</th><th>비율</th></tr>
+                
+                <tr><td>기획/설계</td><td>10 M/D</td><td>14%</td></tr>
+                <tr><td>UI/UX 디자인</td><td>13 M/D</td><td>18%</td></tr>
+                <tr><td>프론트엔드 (모바일)</td><td>12 M/D</td><td>17%</td></tr>
+                <tr><td>프론트엔드 (웹)</td><td>10 M/D</td><td>14%</td></tr>
+                <tr><td>백엔드</td><td>17 M/D</td><td>24%</td></tr>
+                <tr><td>QA/배포</td><td>5 M/D</td><td>7%</td></tr>
+                <tr><td>버퍼 (리스크 대응)</td><td>5 M/D</td><td>6%</td></tr>
+
+                <!--
+                <tr><td>기획/설계</td><td>5 M/D</td><td>20%</td></tr>
+                <tr><td>프론트엔드</td><td>10 M/D</td><td>40%</td></tr>
+                <tr><td>백엔드</td><td>8 M/D</td><td>32%</td></tr>
+                <tr><td>QA/배포</td><td>2 M/D</td><td>8%</td></tr>
+                -->
+                <tr><th>합계</th><th>72 M/D</th><th>100%</th></tr>
+              </table>
+
+              <h2>기능별 상세 공수</h2>
+              <table>
+                <thead>
+                  <tr><th>기능</th><th>세부 작업</th><th>담당</th><th>공수 (M/D)</th></tr>
+                </thead>
+                <tbody>
+                  
+                  <tr><td rowspan="2">회원/인증</td><td>소셜·이메일 회원가입/로그인, JWT, 역할 분리</td><td>백엔드</td><td>2.5</td></tr>
+                  <tr><td>로그인/프로필 화면 (앱·웹)</td><td>프론트엔드</td><td>1.5</td></tr>
+                  <tr><td rowspan="2">샵 탐색/상세</td><td>위치·카테고리 검색, 상세 조회 API</td><td>백엔드</td><td>2</td></tr>
+                  <tr><td>탐색·필터·지도·상세 화면</td><td>프론트엔드 (앱)</td><td>2.5</td></tr>
+                  <tr><td rowspan="3">실시간 예약 (핵심)</td><td>가용 슬롯 계산, 예약 생성·변경·취소, 동시성 제어(DB 잠금/Redis)</td><td>백엔드</td><td>4</td></tr>
+                  <tr><td>예약 플로우 화면 (앱)</td><td>프론트엔드 (앱)</td><td>3</td></tr>
+                  <tr><td>아티스트별 캘린더 뷰 (일/주/월), 상태 전이, 수기 예약</td><td>프론트엔드 (웹)</td><td>4</td></tr>
+                  <tr><td rowspan="2">결제/환불</td><td>PortOne 빌링키 등록, 결제·환불·웹훅 처리</td><td>백엔드</td><td>3</td></tr>
+                  <tr><td>결제 화면 및 결과 처리 (앱)</td><td>프론트엔드 (앱)</td><td>1.5</td></tr>
+                  <tr><td rowspan="2">샵 관리 (업체)</td><td>샵/아티스트/서비스 CRUD, 이미지 업로드 API</td><td>백엔드</td><td>2</td></tr>
+                  <tr><td>샵 관리 웹 화면 (반응형)</td><td>프론트엔드 (웹)</td><td>2</td></tr>
+                  <tr><td rowspan="2">정산</td><td>기간별 매출·수수료 집계 API, Export</td><td>백엔드</td><td>2</td></tr>
+                  <tr><td>정산 대시보드 화면</td><td>프론트엔드 (웹)</td><td>1.5</td></tr>
+                  <tr><td rowspan="2">관리자</td><td>KPI 집계 API, 회원/사업자/정산 관리 API</td><td>백엔드</td><td>1.5</td></tr>
+                  <tr><td>관리자 대시보드 화면</td><td>프론트엔드 (웹)</td><td>2.5</td></tr>
+                  <tr><td>알림</td><td>FCM Push, 예약 상태 알림 템플릿</td><td>백엔드</td><td>1</td></tr>
+                  <tr><td>기획/설계</td><td>요구사항·정책·DB ERD·API 명세·와이어프레임</td><td>PM/기획</td><td>10</td></tr>
+                  <tr><td>UI/UX 디자인</td><td>고객 앱·네일샵 웹·관리자 웹 Figma, 디자인 시스템</td><td>디자이너</td><td>13</td></tr>
+                  <tr><td>QA/배포</td><td>통합 QA, 배포, 스토어 제출</td><td>QA/DevOps</td><td>5</td></tr>
+                  <tr><td>버퍼</td><td>리스크 대응, 클라이언트 피드백 반영</td><td>공통</td><td>5</td></tr>
+
+                  <!--
+                  <tr><td rowspan="2">사용자 인증</td><td>회원가입/로그인 API</td><td>백엔드</td><td>2</td></tr>
+                  <tr><td>로그인 화면 구현</td><td>프론트엔드</td><td>1.5</td></tr>
+                  -->
+                </tbody>
+              </table>
+
+              <h2>산정 기준</h2>
+              <ul>
+                <li>1 M/D = 8시간 기준 (1인 1일 작업량)</li>
+                <li>주 5일 근무 기준</li>
+                <li>버퍼 10~15% 포함</li>
+                <li>유사 프로젝트 수행 경험 기반 효율적 개발</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════════════ -->
+        <!-- PAGE: PRD                                       -->
+        <!-- ═══════════════════════════════════════════════ -->
+        <div id="page-prd" class="page-section space-y-6">
+          <div class="rounded-2xl border border-slate-200/70 bg-white/95 p-5 shadow-soft backdrop-blur md:p-8">
+            <article class="doc-content">
+              <h1>PRD (Product Requirements Document)</h1>
+              <blockquote>프로젝트 요구사항을 정의하고 기능 범위를 명확히 합니다.</blockquote>
+
+              <h2>1. 프로젝트 배경 및 목적</h2>
+              
+              <p>본 프로젝트는 <strong>네일샵과 고객을 연결하는 예약·결제·스케줄 O2O 중개 플랫폼</strong>의 MVP를 빠르게 구축하여, 초기 사용자(네일샵·일반 고객)를 확보하고 실제 데이터를 축적하는 것을 목표로 합니다.</p>
+              <p>1차 목표는 복잡한 부가 기능을 제외하고 <strong>예약·결제·스케줄 관리</strong>라는 핵심 기능에만 집중하여 시장에 출시하는 것이며, 이를 통해 서비스의 시장성을 검증하고 향후 고도화(CRM·마케팅·커뮤니티) 방향을 수립합니다.</p>
+              <p>레퍼런스 서비스(강남언니·공비서)의 UX 패턴을 참고하여 신뢰감 있는 시술 상세 화면, 직관적인 아티스트 캘린더, 명확한 예약 확정 플로우를 중심으로 설계합니다.</p>
+
+
+              <h2>2. 사용자 정의</h2>
+              <table>
+                <thead>
+                  <tr><th>사용자 유형</th><th>설명</th><th>주요 기능</th></tr>
+                </thead>
+                <tbody>
+                  
+                  <tr><td>고객 (Customer)</td><td>네일 서비스를 예약·결제하는 일반 사용자</td><td>회원가입/로그인, 샵 탐색·필터, 상세 조회, 예약 신청, 카드 결제, 마이페이지(예약 관리)</td></tr>
+                  <tr><td>네일샵 (Partner)</td><td>네일샵 운영자, 아티스트 관리자</td><td>샵/아티스트/서비스 등록·관리, 캘린더 예약 관리, 오프라인 예약 수기 등록, 정산 조회</td></tr>
+                  <tr><td>운영 관리자 (Admin)</td><td>플랫폼 운영사 내부 직원</td><td>KPI 대시보드, 회원/사업자 관리, 전체 정산·수수료 관리</td></tr>
+
+                  <!--
+                  <tr><td>관리자</td><td>시스템 전체 관리</td><td>대시보드, 사용자 관리, 설정</td></tr>
+                  <tr><td>일반 사용자</td><td>서비스 이용자</td><td>회원가입, 서비스 이용, 결제</td></tr>
+                  -->
+                </tbody>
+              </table>
+
+              <h2>3. 기능 요구사항</h2>
+              
+              <h3>3.1 공통</h3>
+              <ul>
+                <li><strong>[필수]</strong> 소셜 로그인 (Kakao · Apple · Google) + 이메일 가입</li>
+                <li><strong>[필수]</strong> 역할(Role) 분리 (Customer / Partner / Admin) 및 권한 분기</li>
+                <li><strong>[필수]</strong> 비밀번호 재설정, 이메일 인증, 휴대폰 본인 인증</li>
+              </ul>
+
+              <h3>3.2 고객 앱 (iOS / Android)</h3>
+              <ul>
+                <li><strong>[필수]</strong> 위치 기반 샵 탐색 (지도/리스트 뷰, 카테고리·가격·거리·평점 필터)</li>
+                <li><strong>[필수]</strong> 샵 상세 (소개, 서비스·가격, 시술 사진, 아티스트 프로필)</li>
+                <li><strong>[필수]</strong> 실시간 예약 (서비스·아티스트·날짜·시간 선택, 가용 슬롯 표시)</li>
+                <li><strong>[필수]</strong> 간편결제 (PortOne 빌링키 등록, 선결제/예약금 정책)</li>
+                <li><strong>[필수]</strong> 마이페이지 (예약 내역 조회·변경·취소, 결제 내역)</li>
+                <li><strong>[필수]</strong> Push 알림 (예약 확정/변경/취소/리마인더)</li>
+              </ul>
+
+              <h3>3.3 네일샵 관리 (PC 웹 우선 · 반응형)</h3>
+              <ul>
+                <li><strong>[필수]</strong> 샵 정보 관리 (주소, 영업시간, 휴무일, 소개, 대표 이미지)</li>
+                <li><strong>[필수]</strong> 아티스트 프로필 등록·관리 (사진, 경력, 대표 시술)</li>
+                <li><strong>[필수]</strong> 서비스 메뉴 관리 (카테고리, 가격, 예상 소요 시간, 시술 사진)</li>
+                <li><strong>[필수]</strong> 실시간 예약 캘린더 (일/주/월, 아티스트별 뷰, 드래그 이동)</li>
+                <li><strong>[필수]</strong> 예약 상태 관리 (접수→확정→변경→취소→완료)</li>
+                <li><strong>[필수]</strong> 오프라인(전화 등) 예약 수기 등록</li>
+                <li><strong>[필수]</strong> 기간별 매출 및 정산 내역 조회, CSV Export</li>
+              </ul>
+
+              <h3>3.4 운영 관리자 웹</h3>
+              <ul>
+                <li><strong>[필수]</strong> KPI 대시보드 (가입자 수, 예약 건수, 거래액, MAU)</li>
+                <li><strong>[필수]</strong> 회원 관리 (Customer/Partner 조회·정지·삭제)</li>
+                <li><strong>[필수]</strong> 정산 관리 (전체 정산 내역, 수수료, 지급 처리)</li>
+                <li><strong>[선택]</strong> 공지 등록, CS 이력 조회</li>
+              </ul>
+
+              <!--
+              <h3>3.1 사용자 인증</h3>
+              <ul>
+                <li><strong>[필수]</strong> 이메일/비밀번호 회원가입 및 로그인</li>
+                <li><strong>[필수]</strong> 소셜 로그인 (Google, Kakao)</li>
+                <li><strong>[선택]</strong> 2단계 인증</li>
+              </ul>
+              -->
+
+              <h2>4. 비기능 요구사항</h2>
+              <table>
+                <thead>
+                  <tr><th>항목</th><th>요구사항</th></tr>
+                </thead>
+                <tbody>
+                  
+                  <tr><td>성능</td><td>API 응답 p95 500ms 이내, 예약 처리 시 동시성 제어(DB Unique Constraint + Redis Lock)</td></tr>
+                  <tr><td>보안</td><td>HTTPS 전구간, JWT + Refresh Token, 결제 정보는 PG사(PortOne) 보관(PCI-DSS), 개인정보 AES-256 암호화</td></tr>
+                  <tr><td>개인정보보호</td><td>개인정보보호법 준수 (수집·이용 동의, 보관 기간, 파기 정책, 개인정보 분리 저장)</td></tr>
+                  <tr><td>확장성</td><td>도메인 모듈 분리(예약/결제/정산/CRM), 이벤트 기반 확장 가능 구조</td></tr>
+                  <tr><td>가용성</td><td>AWS 다중 AZ RDS, 배포 중 무중단(Blue-Green), 장애 모니터링(CloudWatch)</td></tr>
+                  <tr><td>호환성</td><td>iOS 14+, Android 8+, 데스크톱 Chrome/Safari/Edge 최신 2버전</td></tr>
+
+                  <!--
+                  <tr><td>성능</td><td>API 응답 시간 200ms 이내</td></tr>
+                  <tr><td>보안</td><td>HTTPS, JWT 인증, SQL Injection 방어</td></tr>
+                  <tr><td>확장성</td><td>수평 확장 가능한 아키텍처</td></tr>
+                  -->
+                </tbody>
+              </table>
+
+              <h2>5. 기술 제약사항</h2>
+              
+              <ul>
+                <li>공고에 명시된 대로 기술 스택은 자유 제안 — Flutter(크로스플랫폼) + NestJS(타입 안전 백엔드) + Next.js(관리 웹) 조합으로 개발 속도와 확장성을 동시 확보</li>
+                <li>결제 PG는 국내 간편결제에 최적화된 PortOne(구 아임포트) 우선 검토 — 카드 빌링키·간편결제·환불 웹훅·에스크로 지원</li>
+                <li>전자상거래법/개인정보보호법 준수를 위해 통신판매업 신고, 약관, 개인정보 처리방침, 결제대금예치업 등록 여부 등 법적 요건 사전 체크 필요</li>
+                <li>앱스토어 심사 기간(iOS 평균 2~7일) 고려하여 Phase 3 후반에 제출 예정</li>
+              </ul>
+
+
+              <h2>6. 범위 외 사항 (Out of Scope)</h2>
+              <ul>
+                
+                <li>리뷰·평점 작성 (읽기 전용 노출은 가능, 작성 UI는 Phase 2)</li>
+                <li>쿠폰·프로모션·포인트 시스템</li>
+                <li>채팅·메신저 (고객-샵 1:1 채팅)</li>
+                <li>커뮤니티·SNS 기능 (피드, 팔로우)</li>
+                <li>CRM 자동화(이메일/SMS 캠페인), 마케팅 도구</li>
+                <li>AI 기반 추천·개인화 (추후 데이터 축적 후 도입)</li>
+                <li>다국어 지원 (한국어 only, i18n 구조만 선반영)</li>
+
+              </ul>
+            </article>
+          </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════════════ -->
+        <!-- PAGE: 일정 제안 (Timeline)                      -->
+        <!-- ═══════════════════════════════════════════════ -->
+        <div id="page-timeline" class="page-section space-y-6">
+          <div class="rounded-2xl border border-slate-200/70 bg-white/95 p-5 shadow-soft backdrop-blur md:p-8">
+            <article class="doc-content">
+              <h1>일정 제안</h1>
+              <blockquote>총 90일 기준 단계별 마일스톤 및 산출물을 제안합니다.</blockquote>
+
+              <h2>전체 일정 요약</h2>
+              <table>
+                <thead>
+                  <tr><th>단계</th><th>기간</th><th>주요 산출물</th></tr>
+                </thead>
+                <tbody>
+                  
+                  <tr><td>Phase 1: 기획 · 설계 · 디자인</td><td>Day 1–21 (3주)</td><td>요구사항 정의서, 와이어프레임, Figma 디자인, DB ERD, API 명세서</td></tr>
+                  <tr><td>Phase 2: Alpha (고객 앱 + 예약 백엔드)</td><td>Day 22–49 (4주)</td><td>고객 앱 α 빌드, 회원/샵/예약 API, Admin 기본 골격</td></tr>
+                  <tr><td>Phase 3: Beta (네일샵 웹 + 결제 + 관리자)</td><td>Day 50–77 (4주)</td><td>샵 관리 웹·캘린더 β, PortOne 결제, 관리자 대시보드, 통합 테스트</td></tr>
+                  <tr><td>Phase 4: QA · 스토어 출시 · 안정화</td><td>Day 78–90 (2주)</td><td>통합 QA, 성능 튜닝, 스토어 제출/심사, 운영 배포, 매뉴얼 인계</td></tr>
+
+                  <!--
+                  <tr><td>Phase 1: 기획/설계</td><td>Day 1–7</td><td>와이어프레임, DB 스키마, API 명세서</td></tr>
+                  -->
+                </tbody>
+              </table>
+            </article>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200/70 bg-white/95 p-5 shadow-soft backdrop-blur md:p-8">
+            <h2 class="mb-4 text-sm font-semibold tracking-[0.14em] text-slate-500">상세 타임라인</h2>
+            <div class="timeline">
+              
+              <div class="timeline-item">
+                <p class="text-sm font-semibold tracking-[0.14em] text-sky-700">PHASE 1</p>
+                <h4 class="text-base font-semibold text-slate-900">기획 · 설계 · 디자인</h4>
+                <p class="mb-1 text-sm font-semibold text-amber-600">Day 1–21 (3주)</p>
+                <p class="text-sm leading-7 text-slate-600">요구사항 확정, 예약·결제·정산 정책 수립, 사용자 플로우 정의, DB 설계, API 명세서 작성, Figma 디자인 시스템 및 주요 화면 시안 완성</p>
+                <ul class="mt-2 list-disc pl-5 text-sm text-slate-500">
+                  <li>산출물: 요구사항 정의서, 사용자 플로우, 와이어프레임, DB ERD, API 명세서(Swagger), Figma 디자인</li>
+                </ul>
+              </div>
+              <div class="timeline-item">
+                <p class="text-sm font-semibold tracking-[0.14em] text-sky-700">PHASE 2</p>
+                <h4 class="text-base font-semibold text-slate-900">Alpha — 고객 앱 + 예약 백엔드</h4>
+                <p class="mb-1 text-sm font-semibold text-amber-600">Day 22–49 (4주)</p>
+                <p class="text-sm leading-7 text-slate-600">회원/샵/아티스트/서비스/예약 API 구현, Flutter 고객 앱 탐색·상세·예약 플로우 개발, 동시성 제어(DB 잠금·Redis) 검증, Admin 기본 골격 구축</p>
+                <ul class="mt-2 list-disc pl-5 text-sm text-slate-500">
+                  <li>산출물: 고객 앱 α APK/IPA, 예약 API, DB 마이그레이션, 개발 서버 배포</li>
+                  <li>마일스톤 체크포인트: 핵심 예약 E2E 시연</li>
+                </ul>
+              </div>
+              <div class="timeline-item">
+                <p class="text-sm font-semibold tracking-[0.14em] text-sky-700">PHASE 3</p>
+                <h4 class="text-base font-semibold text-slate-900">Beta — 네일샵 웹 + 결제 + 관리자</h4>
+                <p class="mb-1 text-sm font-semibold text-amber-600">Day 50–77 (4주)</p>
+                <p class="text-sm leading-7 text-slate-600">네일샵 관리 웹·아티스트별 캘린더 UI, 오프라인 예약 수기 등록, PortOne 결제·환불, 정산 집계, 관리자 KPI 대시보드, 통합 테스트</p>
+                <ul class="mt-2 list-disc pl-5 text-sm text-slate-500">
+                  <li>산출물: 네일샵 관리 웹 β, 관리자 웹, 결제·정산 API, 통합 스테이징 배포</li>
+                  <li>마일스톤 체크포인트: 결제 E2E 및 정산 검증</li>
+                </ul>
+              </div>
+              <div class="timeline-item">
+                <p class="text-sm font-semibold tracking-[0.14em] text-sky-700">PHASE 4</p>
+                <h4 class="text-base font-semibold text-slate-900">QA · 스토어 출시 · 안정화</h4>
+                <p class="mb-1 text-sm font-semibold text-amber-600">Day 78–90 (2주)</p>
+                <p class="text-sm leading-7 text-slate-600">통합 QA 시나리오 실행, 성능/보안 점검, 앱스토어·플레이스토어 제출 및 심사 대응, 운영 환경 배포, 운영 매뉴얼 인계, 1개월 하자 보수 개시</p>
+                <ul class="mt-2 list-disc pl-5 text-sm text-slate-500">
+                  <li>산출물: iOS/Android 스토어 출시, 운영 배포, 소스 코드·문서 이관, 운영 매뉴얼</li>
+                </ul>
+              </div>
+
+              <!--
+              <div class="timeline-item">
+                <p class="text-sm font-semibold tracking-[0.14em] text-sky-700">PHASE 1</p>
+                <h4 class="text-base font-semibold text-slate-900">기획 및 설계</h4>
+                <p class="mb-1 text-xs font-semibold text-amber-600">Day 1–7</p>
+                <p class="text-sm leading-7 text-slate-600">요구사항 분석, 와이어프레임, DB 설계, API 명세서 작성</p>
+                <ul class="mt-2 list-disc pl-5 text-sm text-slate-500">
+                  <li>산출물: 요구사항 정의서, 와이어프레임, ERD</li>
+                </ul>
+              </div>
+              -->
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200/70 bg-white/95 p-5 shadow-soft backdrop-blur md:p-8">
+            <article class="doc-content">
+              <h2>마일스톤 체크포인트</h2>
+              <table>
+                <thead>
+                  <tr><th>마일스톤</th><th>시점</th><th>검수 기준</th></tr>
+                </thead>
+                <tbody>
+                  
+                  <tr><td>M1: 기획·설계 완료</td><td>Day 21</td><td>요구사항 정의서, API 명세서, Figma 디자인 승인</td></tr>
+                  <tr><td>M2: Alpha (고객 앱 예약 E2E)</td><td>Day 49</td><td>고객 앱에서 예약·확인 시나리오 정상 동작, 동시성 테스트 통과</td></tr>
+                  <tr><td>M3: Beta (결제·정산·관리)</td><td>Day 77</td><td>PortOne 결제 E2E, 정산 집계 검증, 관리자 대시보드 검수</td></tr>
+                  <tr><td>M4: 운영 출시</td><td>Day 90</td><td>스토어 심사 승인, 운영 배포 완료, 소스·문서 이관</td></tr>
+
+                  <!--
+                  <tr><td>M1: 설계 완료</td><td>Day 7</td><td>설계 문서 승인</td></tr>
+                  -->
+                </tbody>
+              </table>
+
+              <h2>커뮤니케이션 계획</h2>
+              <table>
+                <tr><th>항목</th><th>방식</th><th>주기</th></tr>
+                <tr><td>일일 진행 공유</td><td>Slack / 카카오톡</td><td>매일</td></tr>
+                <tr><td>주간 미팅</td><td>Zoom / Google Meet</td><td>주 1회</td></tr>
+                <tr><td>마일스톤 리뷰</td><td>화면 공유 + 문서</td><td>단계 완료 시</td></tr>
+                <tr><td>이슈 트래킹</td><td>GitHub Issues</td><td>상시</td></tr>
+              </table>
+            </article>
+          </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════════════ -->
+        <!-- PAGE: 포트폴리오 (Portfolio)                     -->
+        <!-- ═══════════════════════════════════════════════ -->
+        <div id="page-portfolio" class="page-section space-y-6">
+          <div class="rounded-2xl border border-slate-200/70 bg-white/95 p-5 shadow-soft backdrop-blur md:p-8">
+            <article class="doc-content">
+              <h1>유사 프로젝트 경험</h1>
+              <blockquote>본 프로젝트와 유사한 기능/기술 스택을 활용한 수행 경험을 소개합니다.</blockquote>
+            </article>
+          </div>
+
+          <!-- Stats row -->
+          <div class="grid grid-cols-2 gap-4 md:grid-cols-4">
+            
+            <div class="rounded-2xl border border-slate-200/70 bg-white/90 p-4 text-center shadow-soft backdrop-blur">
+              <p class="text-2xl font-bold text-sky-700">3</p>
+              <p class="mt-1 text-sm text-slate-500">출시 플랫폼 (iOS · Android · Web)</p>
+            </div>
+            <div class="rounded-2xl border border-slate-200/70 bg-white/90 p-4 text-center shadow-soft backdrop-blur">
+              <p class="text-2xl font-bold text-sky-700">3개월</p>
+              <p class="mt-1 text-sm text-slate-500">MVP 단계별 납품</p>
+            </div>
+            <div class="rounded-2xl border border-slate-200/70 bg-white/90 p-4 text-center shadow-soft backdrop-blur">
+              <p class="text-2xl font-bold text-sky-700">13+</p>
+              <p class="mt-1 text-sm text-slate-500">예약/결제/SaaS 수행 경험</p>
+            </div>
+            <div class="rounded-2xl border border-slate-200/70 bg-white/90 p-4 text-center shadow-soft backdrop-blur">
+              <p class="text-2xl font-bold text-sky-700">100%</p>
+              <p class="mt-1 text-sm text-slate-500">Full-scope 수행 (기획·디자인·개발)</p>
+            </div>
+
+          </div>
+
+          <!-- Portfolio cards -->
+          <div class="space-y-4">
+            
+            <div class="rounded-2xl border border-slate-200/70 bg-white/90 p-5 shadow-soft backdrop-blur md:p-8">
+              <div class="mb-3 inline-flex rounded-full border px-2.5 py-1 text-sm font-semibold tracking-[0.12em] bg-sky-100 text-sky-700 border-sky-200">B2B2C · 예약 · 결제 · O2O</div>
+              <h3 class="text-lg font-semibold tracking-tight text-slate-900">Pilates App — 필라테스 프랜차이즈 통합 관리 플랫폼</h3>
+              <p class="mt-1 text-sm text-slate-400">프랜차이즈 예약·결제·CRM · 2019.09–2019.12 (4개월)</p>
+              <div class="mt-3 doc-content">
+                <h4>프로젝트 개요</h4>
+                <p>센터 관리자 · 강사 · 회원을 하나로 연결하는 올인원 피트니스 운영 솔루션. 수업 예약, 수강권 결제, 매출 대시보드, CRM, 커뮤니티를 통합하여 <strong>Android · iOS · 반응형 웹 3개 플랫폼을 4개월 만에 동시 출시</strong>.</p>
+                <h4>핵심 기능</h4>
+                <ul>
+                  <li>수업 예약 시스템(개인/그룹), 자동 확정·알림으로 no-show 감소</li>
+                  <li>수강권·회원권 온라인 결제, 잔여 횟수·만기 자동 추적</li>
+                  <li>다지점 매출·회원·강사 통합 관리 대시보드</li>
+                  <li>강사-회원 실시간 채팅, 커뮤니티, 세분화된 알림</li>
+                </ul>
+                <h4>본 프로젝트와의 유사점</h4>
+                <ul>
+                  <li><strong>예약·결제·회원관리 핵심 루프 동일</strong> — 네일샵-고객 연결과 필라테스 센터-회원 연결은 동일한 O2O 예약/결제 패턴</li>
+                  <li><strong>3-플랫폼 동시 출시 경험</strong> — iOS/Android 앱 + 운영 웹을 4개월 내 완성한 실전 기록 (본 건 90일과 유사한 압축 일정)</li>
+                  <li><strong>프랜차이즈/다지점 구조</strong> — 다수 네일샵을 하나의 플랫폼에서 관리하는 본 건 요구와 직결</li>
+                  <li><strong>예약 상태 관리·자동 알림</strong> — 예약 확정/리마인더/만기 등 상황별 자동 알림 구현 경험</li>
+                </ul>
+                <h4>기술 스택</h4>
+                <div class="flex flex-wrap gap-1.5 not-prose">
+                  <span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-sm text-slate-500">React Native</span>
+                  <span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-sm text-slate-500">React</span>
+                  <span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-sm text-slate-500">Node.js</span>
+                  <span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-sm text-slate-500">WebSocket</span>
+                  <span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-sm text-slate-500">FCM/APNs</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200/70 bg-white/90 p-5 shadow-soft backdrop-blur md:p-8">
+              <div class="mb-3 inline-flex rounded-full border px-2.5 py-1 text-sm font-semibold tracking-[0.12em] bg-amber-100 text-amber-700 border-amber-200">B2B SaaS · 실시간 스케줄 · 멀티테넌트</div>
+              <h3 class="text-lg font-semibold tracking-tight text-slate-900">Harmony Link — 시니어 주간보호 관리 플랫폼</h3>
+              <p class="mt-1 text-sm text-slate-400">멀티테넌트 · 6 플랫폼 · 2025 (약 6개월)</p>
+              <div class="mt-3 doc-content">
+                <h4>프로젝트 개요</h4>
+                <p>센터·보호자·돌봄 인력을 연결하는 B2B SaaS 플랫폼. 케어 로그·투약·전자서명·AI 건강 분석·보호자 커뮤니케이션을 <strong>멀티테넌트 아키텍처로 6개 플랫폼(고객 앱, 보호자 앱, 센터 웹, 관리자 웹 등)</strong> 동시 지원.</p>
+                <h4>핵심 기능</h4>
+                <ul>
+                  <li>실시간 케어 로그 · 스케줄 관리, 시각화 캘린더 뷰</li>
+                  <li>멀티테넌트 데이터 격리 및 역할별 권한 관리</li>
+                  <li>140+ API 엔드포인트, Flutter · NestJS · Next.js 풀스택 동시 운영</li>
+                  <li>AWS CDK 기반 IaC 배포, Docker 컨테이너 운영</li>
+                </ul>
+                <h4>본 프로젝트와의 유사점</h4>
+                <ul>
+                  <li><strong>다수 사업자 동시 운영하는 B2B SaaS 구조</strong> — 네일샵 여러 개를 한 플랫폼에서 수용하는 본 건의 멀티테넌트 요구와 동일</li>
+                  <li><strong>실시간 스케줄·캘린더 뷰</strong> — 일/주/월·아티스트별 예약 현황판 구현 패턴 직접 이식 가능</li>
+                  <li><strong>Flutter + NestJS + Next.js 동일 스택</strong> — 본 제안 기술 스택과 일치, 학습·검증 곡선 제로</li>
+                  <li><strong>확장성 있는 도메인 모듈 구조</strong> — CRM/커뮤니티 확장 요구에 대한 아키텍처 노하우 보유</li>
+                </ul>
+                <h4>기술 스택</h4>
+                <div class="flex flex-wrap gap-1.5 not-prose">
+                  <span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-sm text-slate-500">Flutter</span>
+                  <span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-sm text-slate-500">NestJS</span>
+                  <span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-sm text-slate-500">Next.js</span>
+                  <span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-sm text-slate-500">TypeScript</span>
+                  <span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-sm text-slate-500">MySQL</span>
+                  <span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-sm text-slate-500">AWS CDK</span>
+                  <span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-sm text-slate-500">Docker</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200/70 bg-white/90 p-5 shadow-soft backdrop-blur md:p-8">
+              <div class="mb-3 inline-flex rounded-full border px-2.5 py-1 text-sm font-semibold tracking-[0.12em] bg-emerald-100 text-emerald-700 border-emerald-200">핀테크 · PG 연동 · KYC</div>
+              <h3 class="text-lg font-semibold tracking-tight text-slate-900">P2P Funding — 크라우드펀딩·P2P 대출 플랫폼</h3>
+              <p class="mt-1 text-sm text-slate-400">PG·가상계좌·KYC · 핀테크 실전</p>
+              <div class="mt-3 doc-content">
+                <h4>프로젝트 개요</h4>
+                <p>개인 간 투자·대출을 중개하는 핀테크 플랫폼. <strong>PG 연동(Seyfert/PayGate), NICE KYC(CheckPlus/SafeKey/NPAC), 가상계좌 자동화</strong>, 4종 대출 유형, 3 크론잡 운영 자동화 포함.</p>
+                <h4>핵심 기능</h4>
+                <ul>
+                  <li>PG 결제·환불 연동 및 웹훅 처리 (실전 운영 경험)</li>
+                  <li>NICE KYC 실명·본인 인증 및 사업자 검증</li>
+                  <li>가상계좌 발급·입금 대사·자동 정산</li>
+                  <li>80+ 엔티티, 330+ API 패턴, 15+ 외부 API 연동</li>
+                </ul>
+                <h4>본 프로젝트와의 유사점</h4>
+                <ul>
+                  <li><strong>PG 연동 실전 경험</strong> — 공고 명시 요건 "PG 연동 및 결제 시스템 구축 경험" 직접 대응 (PortOne 전환 용이)</li>
+                  <li><strong>결제·정산 자동화 로직</strong> — 네일샵 결제 수수료 차감·정산 집계 로직에 즉시 이식 가능</li>
+                  <li><strong>개인정보·금융 규제 대응</strong> — 결제 정보·개인정보보호법 준수 요건에 대한 안전한 설계 노하우</li>
+                  <li><strong>외부 API 다수 연동</strong> — 소셜 로그인·FCM·PG·KYC 등 본 프로젝트 외부 연동 범위 대응 경험</li>
+                </ul>
+                <h4>기술 스택</h4>
+                <div class="flex flex-wrap gap-1.5 not-prose">
+                  <span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-sm text-slate-500">Python · Django</span>
+                  <span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-sm text-slate-500">MySQL</span>
+                  <span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-sm text-slate-500">NICE KYC</span>
+                  <span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-sm text-slate-500">Seyfert/PayGate</span>
+                  <span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-sm text-slate-500">AWS S3</span>
+                </div>
+              </div>
+            </div>
+
+            <!--
+            <div class="rounded-2xl border border-slate-200/70 bg-white/90 p-5 shadow-soft backdrop-blur md:p-8">
+              <div class="mb-3 inline-flex rounded-full border px-2.5 py-1 text-sm font-semibold tracking-[0.12em] bg-sky-100 text-sky-700 border-sky-200">B2B SaaS</div>
+              <h3 class="text-lg font-semibold tracking-tight text-slate-900">프로젝트명</h3>
+              <p class="mt-1 text-xs text-slate-400">카테고리 · 기간</p>
+              <div class="mt-3 doc-content">
+                <h4>프로젝트 개요</h4>
+                <p>프로젝트 설명</p>
+                <h4>핵심 기능</h4>
+                <ul>
+                  <li>기능 1</li>
+                </ul>
+                <h4>본 프로젝트와의 유사점</h4>
+                <p>유사 기능 설명</p>
+                <h4>기술 스택</h4>
+                <div class="flex flex-wrap gap-1.5 not-prose">
+                  <span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-sm text-slate-500">React</span>
+                </div>
+              </div>
+            </div>
+            -->
+          </div>
+
+          <!-- CTA -->
+          <div class="rounded-2xl border border-sky-200/70 bg-gradient-to-br from-sky-50 to-brand-50 p-6 text-center shadow-soft md:p-10">
+            <h2 class="text-xl font-bold tracking-tight text-slate-900 md:text-2xl">함께 만들어 가겠습니다</h2>
+            <p class="mx-auto mt-3 max-w-lg text-sm leading-7 text-slate-600">프로젝트에 대해 더 자세한 논의를 원하시면 미팅을 신청해 주세요.</p>
+          </div>
+        </div>
+
+        <!-- ─── Bottom Page Navigation ─── -->
+        <div id="page-nav" class="mt-6 flex items-center justify-between gap-4" style="display:none;">
+          <a id="nav-prev" href="#home"
+             class="group flex items-center gap-2 rounded-2xl border border-slate-200/70 bg-white/90 px-5 py-3 shadow-soft backdrop-blur transition hover:-translate-y-0.5 hover:border-sky-200 hover:bg-white">
+            <svg class="w-5 h-5 text-slate-400 transition group-hover:text-sky-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+            <span>
+              <span class="block text-xs text-slate-400">이전</span>
+              <span id="nav-prev-label" class="block text-sm font-semibold text-slate-700 group-hover:text-sky-700">홈</span>
+            </span>
+          </a>
+          <a id="nav-next" href="#overview"
+             class="group flex items-center gap-2 rounded-2xl border border-slate-200/70 bg-white/90 px-5 py-3 shadow-soft backdrop-blur transition hover:-translate-y-0.5 hover:border-sky-200 hover:bg-white text-right ml-auto">
+            <span>
+              <span class="block text-xs text-slate-400">다음</span>
+              <span id="nav-next-label" class="block text-sm font-semibold text-slate-700 group-hover:text-sky-700">프로젝트 소개</span>
+            </span>
+            <svg class="w-5 h-5 text-slate-400 transition group-hover:text-sky-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+
+      </main>
+    </div>
+
+    <footer class="mt-10 border-t border-slate-200 pt-6 text-xs text-slate-500">
+      &copy; 2026 &middot; 본 제안서는 뷰티 O2O 중개 플랫폼 구축 프로젝트를 위해 작성되었습니다.
+    </footer>
+  </div>
+
+  <!-- ─── SPA Router ─── -->
+  <script>
+    const pages = ['home', 'overview', 'estimate', 'manday', 'prd', 'timeline', 'portfolio'];
+    const pageLabels = {
+      home: '홈', overview: '프로젝트 소개', estimate: '견적서',
+      manday: '공수계산서', prd: 'PRD', timeline: '일정 제안', portfolio: '유사 프로젝트 경험'
+    };
+
+    function navigate(pageId) {
+      if (!pages.includes(pageId)) pageId = 'home';
+      // Hide all pages
+      document.querySelectorAll('.page-section').forEach(el => el.classList.remove('active'));
+      // Show target
+      const target = document.getElementById('page-' + pageId);
+      if (target) target.classList.add('active');
+      // Update nav
+      document.querySelectorAll('.nav-link').forEach(link => {
+        if (link.dataset.page === pageId) {
+          link.className = 'nav-link block rounded-xl border px-3 py-2 text-sm border-sky-200 bg-sky-50 font-medium text-sky-700';
+        } else {
+          link.className = 'nav-link block rounded-xl border border-transparent px-3 py-2 text-sm text-slate-600 hover:border-slate-200 hover:bg-slate-50 hover:text-slate-900';
+        }
+      });
+      // Update bottom page navigation
+      updatePageNav(pageId);
+      // Scroll to top
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      // Close mobile sidebar
+      closeSidebar();
+    }
+
+    function updatePageNav(pageId) {
+      const nav = document.getElementById('page-nav');
+      const idx = pages.indexOf(pageId);
+      const prevBtn = document.getElementById('nav-prev');
+      const nextBtn = document.getElementById('nav-next');
+      const prevLabel = document.getElementById('nav-prev-label');
+      const nextLabel = document.getElementById('nav-next-label');
+
+      // Show nav on all pages except home
+      nav.style.display = (pageId === 'home') ? 'none' : 'flex';
+
+      // Previous button
+      if (idx > 0) {
+        prevBtn.href = '#' + pages[idx - 1];
+        prevLabel.textContent = pageLabels[pages[idx - 1]];
+        prevBtn.style.visibility = 'visible';
+      } else {
+        prevBtn.style.visibility = 'hidden';
+      }
+
+      // Next button
+      if (idx < pages.length - 1) {
+        nextBtn.href = '#' + pages[idx + 1];
+        nextLabel.textContent = pageLabels[pages[idx + 1]];
+        nextBtn.style.visibility = 'visible';
+      } else {
+        nextBtn.style.visibility = 'hidden';
+      }
+    }
+
+    function closeSidebar() {
+      document.getElementById('sidebar').classList.remove('open');
+      document.getElementById('sidebar-backdrop').classList.remove('open');
+    }
+
+    // Hash routing
+    function handleHash() {
+      const hash = (location.hash || '#home').replace('#', '');
+      navigate(hash);
+    }
+    window.addEventListener('hashchange', handleHash);
+    window.addEventListener('DOMContentLoaded', handleHash);
+
+    // Mobile sidebar toggle
+    document.getElementById('sidebar-toggle').addEventListener('click', function() {
+      document.getElementById('sidebar').classList.toggle('open');
+      document.getElementById('sidebar-backdrop').classList.toggle('open');
+    });
+  </script>
+</body>
+</html>

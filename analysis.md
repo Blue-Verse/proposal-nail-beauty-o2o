@@ -83,3 +83,146 @@ job:
   - PortOne 기반 카드 빌링·간편결제·환불 웹훅 (PCI-DSS 준수)
   - Pilates/Harmony/P2P 3개 유사 프로젝트 경험 기반 리스크 최소화
   - 도메인 모듈 분리 아키텍처로 Phase 2 CRM/커뮤니티 확장 대비
+
+## 6. 최종 산출물 (8단계 출력 전문)
+
+### 제안서 사이트 URL
+https://proposal-router.claude-ai-b27.workers.dev/proposal-nail-beauty-o2o/
+
+### 지원 금액 (복사용)
+```
+27,000,000원
+```
+
+### 지원 기간 (복사용)
+```
+90일
+```
+
+### 클라이언트 질문 답변 (복사용)
+
+**Q: 유사한 프로젝트를 수행한 경험이 있다면 무엇입니까? (예약/결제 시스템 포트폴리오 첨부 필수)**
+
+예약/결제 시스템을 중심으로 유사한 성격의 플랫폼을 다수 수행한 경험이 있습니다. 대표적으로 세 건을 소개드립니다.
+
+1. Pilates 프랜차이즈 통합 관리 플랫폼 (2019.09–2019.12, 4개월)
+- 센터-강사-회원을 연결하는 O2O 예약·결제·CRM 올인원 솔루션
+- Android · iOS · 반응형 웹 3개 플랫폼 4개월 내 동시 출시
+- 수업 예약, 수강권 온라인 결제, 잔여 횟수·만기 자동 추적, 다지점 매출 대시보드, 세분화된 알림
+- 본 건의 "네일샵-고객 예약·결제·스케줄" 구조와 동일한 O2O 패턴, 3-플랫폼 압축 일정 대응 경험
+
+2. Harmony Link — 시니어 주간보호 B2B SaaS (2025, 약 6개월)
+- 멀티테넌트 아키텍처로 6개 플랫폼(고객 앱·보호자 앱·센터 웹·관리자 웹 등) 동시 지원
+- 실시간 스케줄/케어 로그 캘린더, 140+ API, Flutter · NestJS · Next.js 풀스택
+- 본 건의 멀티 네일샵 테넌트 구조, 일/주/월·아티스트별 캘린더 뷰, 도메인 모듈 확장성 요구에 직접 대응
+
+3. P2P Funding — 크라우드펀딩·P2P 대출 플랫폼
+- PG 연동(Seyfert/PayGate), NICE KYC(CheckPlus/SafeKey/NPAC), 가상계좌 자동화, 결제·정산·환불 웹훅
+- 80+ 엔티티, 330+ API 패턴, 15+ 외부 API 연동
+- 본 건 지원 자격 "PG 연동 및 결제 시스템 구축 경험"에 직접 대응 (PortOne 전환 용이)
+
+상세 포트폴리오 및 유사점 매핑은 제안서 사이트 "유사 프로젝트 경험" 페이지에 정리하여 첨부하였습니다.
+▶ https://proposal-router.claude-ai-b27.workers.dev/proposal-nail-beauty-o2o/#portfolio
+▶ 위시켓 포트폴리오: https://www.wishket.com/partners/p/blueverse1/
+
+### 지원 내용 (전체 텍스트, 복사용)
+
+안녕하세요, 뷰티 O2O 중개 플랫폼 구축 프로젝트에 지원합니다.
+
+본 프로젝트에 대한 상세 제안서(견적서, 공수계산서, PRD, 일정, 포트폴리오)를 별도 페이지로 준비하였습니다. 아래 링크에서 먼저 확인해 주시면 감사하겠습니다.
+▶ 제안서 상세 페이지: https://proposal-router.claude-ai-b27.workers.dev/proposal-nail-beauty-o2o/
+▶ 위시켓 포트폴리오: https://www.wishket.com/partners/p/blueverse1/
+
+---
+
+<프로젝트 진행 제안>
+
+■ 프로젝트 분석
+- 네일샵-고객을 연결하는 예약·결제·스케줄 O2O 플랫폼 MVP를 90일 내 구축
+- 고객용 iOS/Android 앱 + 네일샵 관리 웹(PC 우선·반응형) + 운영 관리자 웹 세 개 채널 동시 제공
+- 예약·결제·스케줄 핵심 루프에 집중, 커뮤니티/리뷰/쿠폰/CRM 자동화는 Phase 2로 분리하여 출시 리스크 최소화
+- 실시간 예약 동시성(DB 유니크 제약 + Redis Lock)으로 중복예약 0건 보장, 간편결제(PortOne) 기반 PCI-DSS 체계 구축
+- 레퍼런스(강남언니·공비서) UX 패턴을 반영한 신뢰감 있는 시술 상세·아티스트 캘린더·예약 확정 플로우 설계
+- 도메인 모듈(예약/결제/정산/CRM) 분리 아키텍처로 향후 CRM·마케팅·커뮤니티 확장 시 기존 코드 변경 최소화
+
+■ 작업 일정
+
+[Phase 1: 기획 · 설계 · 디자인] Day 1–21 (3주)
+- 요구사항 확정, 예약·결제·정산 정책 수립, DB 설계, API 명세서(Swagger), Figma 디자인 시스템 및 주요 화면 시안
+
+[Phase 2: Alpha — 고객 앱 + 예약 백엔드] Day 22–49 (4주)
+- 회원/샵/아티스트/서비스/예약 API, Flutter 고객 앱 탐색·상세·예약 플로우, 동시성 제어 검증, Admin 기본 골격
+
+[Phase 3: Beta — 네일샵 웹 + 결제 + 관리자] Day 50–77 (4주)
+- 아티스트별 캘린더 UI, 오프라인 예약 수기 등록, PortOne 결제·환불, 정산 집계, 관리자 KPI 대시보드, 통합 테스트
+
+[Phase 4: QA · 스토어 출시 · 안정화] Day 78–90 (2주)
+- 통합 QA 및 성능·보안 점검, 앱스토어·플레이스토어 제출 및 심사 대응, 운영 환경 배포, 운영 매뉴얼 인계
+
+■ 마일스톤 및 산출물
+- M1 (Day 21): 요구사항 정의서, API 명세서, Figma 디자인 승인
+- M2 (Day 49): 고객 앱 예약 E2E 정상 동작, 동시성 테스트 통과
+- M3 (Day 77): PortOne 결제 E2E, 정산 집계 검증, 관리자 대시보드 검수
+- M4 (Day 90): 스토어 심사 승인, 운영 배포, 소스·문서 이관 (API 명세서, DB 스키마, 배포 가이드, 운영 매뉴얼)
+
+■ 미팅 시 협의 필요 사항
+- 플랫폼 수수료율 및 정산 주기 정책 (선결제/예약금 비율, 취소/환불 정책)
+- 결제 PG 최종 선정 (PortOne 외 KG이니시스·토스페이먼츠 검토 여부)
+- 개인정보 수집 항목 및 약관 초안 (통신판매업 신고·개인정보 처리방침 확보 주체 확인)
+- 초기 시드 네일샵/아티스트 데이터 확보 방식 (직접 등록 vs. 운영팀 입력)
+- 앱스토어·플레이스토어 개발자 계정 소유 주체 및 사업자 정보
+- 운영 서버 환경 (클라이언트 AWS 계정 신규 생성 vs. 기존 계정 이관)
+
+---
+
+<유사 프로젝트 진행 경험>
+
+▶ Pilates 프랜차이즈 통합 관리 플랫폼 (2019.09–2019.12, 4개월)
+- 프로젝트 유형: O2O 예약·결제·CRM 프랜차이즈 관리 (B2B2C)
+- 핵심 기능: 수업 예약, 수강권 온라인 결제·잔여 횟수 추적, 다지점 매출 대시보드, 실시간 채팅·커뮤니티, 세분화된 알림
+- 유사점: 네일샵-고객 예약/결제 루프와 동일한 O2O 패턴, 3-플랫폼 4개월 압축 출시 경험, 다지점(프랜차이즈) 구조, 예약 상태 관리·자동 알림
+- 기술 스택: React Native, React, Node.js, WebSocket, FCM/APNs
+
+▶ Harmony Link — 시니어 주간보호 B2B SaaS (2025, 약 6개월)
+- 프로젝트 유형: 멀티테넌트 B2B SaaS · 실시간 스케줄 관리
+- 핵심 기능: 실시간 케어 로그·스케줄 관리, 캘린더 뷰, 140+ API, 6개 플랫폼 동시 지원, AWS CDK IaC 배포
+- 유사점: 다수 사업자(네일샵) 동시 운영 멀티테넌트, 일/주/월 실시간 스케줄 캘린더 구현 경험, Flutter + NestJS + Next.js 동일 스택
+- 기술 스택: Flutter, NestJS, Next.js, TypeScript, MySQL, AWS CDK, Docker
+
+▶ P2P Funding — 크라우드펀딩·P2P 대출 플랫폼
+- 프로젝트 유형: 핀테크 · PG 연동 · KYC · 결제 시스템
+- 핵심 기능: PG 연동(Seyfert/PayGate), NICE KYC, 가상계좌 자동화, 결제·정산·환불 웹훅, 80+ 엔티티, 330+ API 패턴
+- 유사점: 공고 지원 자격 "PG 연동 및 결제 시스템 구축 경험" 직접 대응 (PortOne 전환 용이), 결제 수수료 차감·정산 자동화 로직, 개인정보·금융 규제 대응
+- 기술 스택: Python, Django, MySQL, NICE KYC, Seyfert/PayGate, AWS S3
+
+---
+
+<사용 기술과 툴>
+
+▶ 개발 기술
+- 모바일: Flutter (iOS / Android 단일 코드베이스)
+- 웹 (네일샵 관리 · 관리자): Next.js 14, TypeScript, React
+- 백엔드: NestJS 10, TypeScript, REST API (Swagger 문서화)
+- 데이터베이스: MySQL 8, Redis (동시성 제어·캐시)
+- 결제: PortOne (카드 빌링키, 간편결제, 환불 웹훅)
+- 인증: JWT + Refresh Token, 소셜 로그인 (Kakao · Apple · Google)
+- 알림: Firebase Cloud Messaging (FCM)
+- 인프라: AWS (EC2 / RDS / S3 / CloudFront), Docker
+
+▶ 개발 도구 및 인프라
+- 버전 관리: GitHub
+- CI/CD: GitHub Actions
+- 클라우드: AWS (다중 AZ, 무중단 배포)
+- 컨테이너: Docker
+
+▶ 커뮤니케이션
+- 일일 진행 공유: Slack 또는 카카오톡
+- 주간 미팅: Zoom / Google Meet
+- 문서 공유: Notion 또는 Google Docs
+- 이슈 트래킹: GitHub Issues
+
+### 관련 포트폴리오 추천
+
+1. **Pilates 프랜차이즈 통합 관리 플랫폼** — O2O 예약·결제·CRM 핵심 루프 동일 + 3-플랫폼 4개월 동시 출시 경험
+2. **Harmony Link** — Flutter/NestJS/Next.js 동일 스택 + 멀티테넌트 + 실시간 스케줄 캘린더 구현 패턴
+3. **P2P Funding** — PG 연동(Seyfert/PayGate) · NICE KYC · 가상계좌 · 결제 웹훅 실전 운영 (PortOne 전환 용이)
